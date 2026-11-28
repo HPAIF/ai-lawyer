@@ -4,6 +4,12 @@ All notable changes to the AI lawyer. Versions follow semver: patch = fixes and 
 minor = new skill / jurisdiction / workspace files, major = breaking workspace change.
 Entries that need a workspace change list a **Migration** step; `setup` (upgrade mode) applies it.
 
+## 0.2.6 — 2026-11-29
+- Armenia pack: how to find the in-force Armenian edition of an act on ARLIS when its search
+  can't be used by automated tools (web search for the id, list editions, pick the official
+  consolidated text in force to date, check for later amendments); ARLIS added to known access
+  issues.
+
 ## 0.2.5 — 2026-11-28
 - Shorter replies: chat answers are about 5 lines by default (answer first, no headings, at most
   3 bullets, no report of housekeeping). The full answer format is for memos and full analyses;

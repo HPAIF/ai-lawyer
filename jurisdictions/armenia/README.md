@@ -10,9 +10,19 @@ and foreign law (e.g. EU GDPR) only when the company deals with that market.
   translations and are often older.
 
 ## How to verify a provision in Armenia (used by `verify-law`)
-1. **ARLIS** (https://www.arlis.am) is the consolidated-law source. Search by Armenian title
-   first; act pages are `arlis.am/hy/acts/<id>` (Armenian) and `arlis.am/en/acts/<id>`. Store the
-   id as `official_id` and the Armenian URL as `url_official` in law cards.
+1. **ARLIS** (https://www.arlis.am) is the consolidated-law source. Act pages are
+   `arlis.am/hy/acts/<id>` (Armenian) and `arlis.am/en/acts/<id>`. ARLIS's own search does not
+   work for automated fetches, so find the act id with a web search
+   (`site:arlis.am <Armenian title>`). The id you find this way is often an old edition or an
+   English translation, so pick the right edition:
+   - Get the act page HTML (e.g. `curl`) and list every edition id it links
+     (`grep '/hy/acts/<id>'`).
+   - Download each edition's `/download/act` PDF and use the official consolidated text
+     («Պաշտոնական Ինկորպորացիա») whose status ends «…–մինչ օրս» (in force to date).
+   - Check a few higher ids too, for amendments adopted but not yet in force.
+   Store the chosen id as `official_id` and the Armenian URL as `url_official` in law cards, so
+   the act doesn't have to be looked up again. WIPO Lex and other foreign databases are leads
+   only and may be years out of date.
 2. On the act page read the status block: in force / lost force / partly in force; the edition
    date; the list of amending acts; transitional provisions ("see Article N").
 3. Open the Armenian edition. If you quote the English/Russian one, compare edition dates and say
@@ -51,6 +61,8 @@ and foreign law (e.g. EU GDPR) only when the company deals with that market.
 ## Known access issues (update via learnings → `improve`)
 - moj.am blocks automated requests (403, 2026-11) — use a browser or gov.am news.
 - mineconomy.am did not answer automated requests (2026-11) — retry.
+- arlis.am: the search page and `/hy/acts/` listing return no results or 404 to automated
+  fetch, and act pages are rendered by JavaScript (2026-11). Use the procedure in step 1.
 
 ## Files in this pack
 - `sources.md` — official source registry with tiers.
